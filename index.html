@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<!-- ================================================================
+     WATERMARK / AUTHOR: Abdelaziz Osama
+     Maker & Publisher: Abdelaziz Osama Abdelaziz
+     School: STEM Obour  |  Grade: 10/1
+     All content © Abdelaziz Osama — do not remove this notice.
+     ================================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive flashcards, real STEM Obour school sample photos, quiz and memory story for all 14 geology practical specimens. Made by Abdelaziz Osama, STEM Obour, Grade 10/1." />
+  <meta name="author" content="Abdelaziz Osama (Abdelaziz Osama Abdelaziz) — STEM Obour, Grade 10/1" />
+  <meta name="creator" content="Abdelaziz Osama" />
+  <meta name="copyright" content="© Abdelaziz Osama · STEM Obour · Grade 10/1" />
+  <meta name="watermark" content="Abdelaziz Osama" />
+  <title>Geology Practical Study Guide · Abdelaziz Osama · STEM Obour</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪨</text></svg>" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --sedimentary: #2e7d32;
+      --igneous: #1565c0;
+      --mineral: #6a1b9a;
+      --accent: #0f172a;
+      --border: #e2e8f0;
+      --watermark-name: "Abdelaziz Osama";
+    }
+
+    /* Full-page repeating watermark — Abdelaziz Osama */
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+      opacity: .5;
+      background-repeat: repeat;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='200' viewBox='0 0 340 200'%3E%3Ctext x='50%25' y='50%25' transform='rotate(-28 170 100)' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='24' font-weight='700' letter-spacing='1.5' fill='%231e293b' fill-opacity='0.18'%3EAbdelaziz Osama%3C/text%3E%3C/svg%3E");
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 24px; }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(600px 300px at 15% -5%, rgba(46,125,50,.08), transparent 60%),
+        radial-gradient(600px 300px at 85% -5%, rgba(21,101,192,.08), transparent 60%),
+        radial-gradient(500px 400px at 50% 110%, rgba(106,27,154,.06), transparent 60%);
+    }
+    .container { max-width: 860px; margin: 0 auto; position: relative; }
+
+    header { text-align: center; margin-bottom: 22px; }
+    .school-brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 6px 16px 6px 7px; margin-bottom: 14px;
+      background: #fff; border: 1px solid var(--border); border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(15,23,42,.06);
+    }
+    .school-brand img, .credit img {
+      width: 46px; height: 46px; object-fit: cover; border-radius: 50%;
+      border: 2px solid #e2e8f0; background: #fff; flex-shrink: 0;
+    }
+    .school-brand-text { display: flex; flex-direction: column; text-align: left; line-height: 1.2; }
+    .school-brand-text strong { font-size: .9rem; letter-spacing: .03em; color: #1e2a5a; }
+    .school-brand-text span { font-size: .75rem; color: var(--muted); font-weight: 600; }
+    header h1 { font-size: 1.9rem; margin-bottom: 6px; letter-spacing: -.02em; }
+    header p { color: var(--muted); font-size: .95rem; }
+    .header-bar {
+      height: 4px; width: 140px; margin: 14px auto 0; border-radius: 999px;
+      background: linear-gradient(90deg, var(--sedimentary), var(--igneous), var(--mineral));
+      background-size: 200% 100%; animation: slideGrad 6s ease-in-out infinite;
+    }
+    @keyframes slideGrad { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+    .credit {
+      margin: 34px 0 6px; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(15,23,42,.04); text-align: left;
+    }
+    .credit img { width: 54px; height: 54px; }
+    .credit-title { font-size: .9rem; color: var(--muted); }
+    .credit-title strong { color: var(--text); font-weight: 700; }
+    .credit-meta { font-size: .85rem; font-weight: 700; color: #1e2a5a; margin-top: 3px; letter-spacing: .02em; }
+    @media (max-width: 520px) {
+      .credit { flex-direction: column; text-align: center; gap: 10px; }
+      .school-brand-text { text-align: left; }
+    }
+
+    .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 10px 20px; border: 1px solid var(--border); background: #fff;
+      border-radius: 999px; cursor: pointer; font-weight: 600; transition: background .25s, color .25s, border-color .25s, transform .15s, box-shadow .2s;
+    }
+    .tab-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(15,23,42,.12); }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
+    .filter-btn {
+      padding: 6px 14px; border: 1px solid var(--border); background: #fff;
+      border-radius: 8px; cursor: pointer; font-size: .85rem; font-weight: 600; transition: background .2s, border-color .2s, transform .15s, box-shadow .2s;
+    }
+    .filter-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(15,23,42,.10); }
+    .filter-btn.active { background: #e2e8f0; border-color: #94a3b8; }
+
+    .progress { text-align: center; font-size: .9rem; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+    .view:not(.hidden) { animation: viewIn .45s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Flip Card ---------- */
+    .scene { perspective: 1400px; height: 440px; cursor: pointer; margin-bottom: 18px; }
+    .card {
+      width: 100%; height: 100%; position: relative;
+      transition: transform .8s cubic-bezier(.22,.9,.28,1), box-shadow .35s ease;
+      transform-style: preserve-3d;
+    }
+    .scene:hover .card { box-shadow: 0 18px 40px rgba(0,0,0,.10); }
+    .card.is-flipped { transform: rotateY(180deg); }
+    .face {
+      position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+      background: var(--card-bg); border-radius: 16px; padding: 26px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.06); border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      transition: opacity .25s ease;
+    }
+    .face.back { transform: rotateY(180deg); justify-content: flex-start; text-align: left; align-items: stretch; overflow-y: auto; }
+
+    @keyframes dealIn { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
+    .card.deal .face.front > * { animation: dealIn .55s cubic-bezier(.2,.7,.2,1) both; }
+    .card.deal .face.front > *:nth-child(1) { animation-delay: .03s; }
+    .card.deal .face.front > *:nth-child(2) { animation-delay: .12s; }
+    .card.deal .face.front > *:nth-child(3) { animation-delay: .21s; }
+    .card.deal .face.front > *:nth-child(4) { animation-delay: .30s; }
+    .card.deal .details-list li { animation: dealIn .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i,0) * 55ms + .15s); }
+
+    .front-img {
+      height: 148px; width: 100%; object-fit: cover; border-radius: 12px;
+      margin-bottom: 18px; background: #e2e8f0; box-shadow: inset 0 0 0 1px var(--border);
+    }
+    .front-img.img-fail { display: none; }
+
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; color: #fff;
+      font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 16px;
+      transition: background .3s ease;
+    }
+    .badge.sedimentary { background: var(--sedimentary); }
+    .badge.igneous { background: var(--igneous); }
+    .badge.mineral { background: var(--mineral); }
+
+    .front-title { font-size: 1.7rem; font-weight: 800; margin-bottom: 10px; }
+    .front-sub { color: var(--muted); font-size: .9rem; }
+
+    .details-list { list-style: none; margin-top: 8px; }
+    .details-list li { padding: 6px 0; border-bottom: 1px solid var(--border); font-size: .95rem; line-height: 1.4; }
+    .details-list li:last-child { border-bottom: none; }
+    .details-list strong { color: var(--accent); }
+
+    .hint-wrap {
+      display: grid; grid-template-rows: 0fr; opacity: 0; margin-bottom: 0;
+      transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1), opacity .3s ease, margin-bottom .3s ease;
+    }
+    .hint-wrap.open { grid-template-rows: 1fr; opacity: 1; margin-bottom: 16px; }
+    .hint-inner { overflow: hidden; min-height: 0; }
+    .hint-box {
+      background: #fef9c3; border: 1px solid #fde047; color: #854d0e;
+      padding: 10px 14px; border-radius: 10px; font-size: .9rem; text-align: center;
+    }
+
+    .controls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      padding: 10px 18px; border: none; border-radius: 10px; cursor: pointer;
+      font-weight: 600; font-size: .9rem; background: var(--accent); color: #fff;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease, opacity .2s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(15,23,42,.16); }
+    .btn:active:not(:disabled) { transform: translateY(0) scale(.96); }
+    .btn.secondary { background: #e2e8f0; color: var(--text); }
+    .btn.secondary:hover:not(:disabled) { background: #cbd5e1; }
+    .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+    kbd {
+      background: #e2e8f0; border: 1px solid #cbd5e1; border-bottom-width: 2px;
+      border-radius: 6px; padding: 1px 6px; font-size: .75rem; font-family: inherit;
+    }
+    .keyboard-help { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 16px; }
+
+    /* ---------- Sample Gallery (school photos) ---------- */
+    .gallery-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 16px; margin-bottom: 12px;
+    }
+    .sample-tile {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      cursor: pointer; text-align: left; padding: 0; color: inherit;
+      box-shadow: 0 6px 18px rgba(0,0,0,.05);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .sample-tile:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15,23,42,.12); border-color: #cbd5e1; }
+    .sample-tile img {
+      display: block; width: 100%; height: 165px; object-fit: cover; background: #f1f5f9;
+      transition: transform .4s ease;
+    }
+    .sample-tile:hover img { transform: scale(1.05); }
+    .sample-tile-body { padding: 12px 14px 14px; }
+    .sample-tile h3 { font-size: .98rem; margin: 7px 0 3px; }
+    .sample-tile p { font-size: .78rem; color: var(--muted); line-height: 1.4; }
+    .gallery-note { text-align: center; color: var(--muted); font-size: .83rem; margin: 6px 0 4px; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center;
+      padding: 20px; background: rgba(15,23,42,.78); backdrop-filter: blur(4px);
+      animation: viewIn .25s ease both;
+    }
+    .lightbox.hidden { display: none; }
+    .lightbox-inner {
+      background: #fff; border-radius: 16px; max-width: 760px; width: 100%; max-height: 92vh;
+      overflow-y: auto; padding: 18px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+    }
+    .lightbox-inner img { display: block; width: 100%; max-height: 55vh; object-fit: contain; border-radius: 10px; background: #f8fafc; }
+    .lightbox-close {
+      position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 1.1rem; font-weight: 700;
+    }
+    .lightbox-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 8px; }
+    .lightbox-head h2 { font-size: 1.25rem; }
+
+    /* ---------- Quiz ---------- */
+    .quiz-panel {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px; box-shadow: 0 10px 25px rgba(0,0,0,.05); text-align: center;
+    }
+    .quiz-panel h2 { font-size: 1.35rem; margin-bottom: 8px; }
+    .quiz-panel > p { color: var(--muted); margin-bottom: 18px; }
+    .quiz-modes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .best-line { margin-top: 18px; font-size: .85rem; color: var(--muted); font-weight: 600; }
+    .q-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    #q-count { font-size: .85rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .q-bar { flex: 1; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    #q-progress-fill {
+      height: 100%; width: 0; border-radius: 999px;
+      background: linear-gradient(90deg, var(--sedimentary), var(--igneous), var(--mineral));
+      transition: width .5s cubic-bezier(.2,.7,.2,1);
+    }
+    .q-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,.05); text-align: left;
+    }
+    .q-anim { animation: viewIn .4s cubic-bezier(.2,.7,.2,1) both; }
+    .q-img {
+      display: block; max-height: 170px; max-width: 100%; object-fit: contain;
+      margin: 6px auto 14px; border-radius: 12px; background: #f1f5f9; box-shadow: inset 0 0 0 1px var(--border);
+    }
+    .q-card h3 { font-size: 1.15rem; margin: 4px 0 10px; }
+    .q-clue {
+      background: #f1f5f9; border-left: 3px solid var(--accent);
+      padding: 10px 14px; border-radius: 8px; font-size: .95rem; margin-bottom: 16px;
+    }
+    #q-options { display: grid; gap: 10px; }
+    .opt {
+      text-align: left; padding: 12px 16px; border: 1px solid var(--border); background: #f8fafc;
+      border-radius: 10px; font-size: .95rem; font-weight: 600; cursor: pointer;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      animation: dealIn .4s both;
+    }
+    .opt:hover:not(:disabled) { transform: translateY(-2px); border-color: #94a3b8; box-shadow: 0 6px 12px rgba(15,23,42,.10); background: #fff; }
+    .opt:disabled { cursor: default; opacity: .75; }
+    .opt.correct { background: #dcfce7; border-color: #22c55e; color: #166534; opacity: 1; }
+    .opt.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; opacity: 1; }
+    @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+    .pop { animation: pop .35s ease; }
+    @keyframes shake { 10%,90% { transform: translateX(-1px); } 20%,80% { transform: translateX(2px); } 30%,50%,70% { transform: translateX(-4px); } 40%,60% { transform: translateX(4px); } }
+    .shake { animation: shake .5s ease; }
+    .q-fact { margin-top: 14px; padding: 10px 14px; border-radius: 10px; font-size: .9rem; font-weight: 600; }
+    .q-fact.good { background: #dcfce7; color: #166534; }
+    .q-fact.bad { background: #fee2e2; color: #991b1b; }
+    #q-next { margin-top: 16px; }
+    #end-review { margin: 18px 0; text-align: left; max-height: 320px; overflow-y: auto; display: grid; gap: 6px; }
+    .rev-row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border-radius: 8px; font-size: .85rem; background: #f8fafc; }
+    .rev-row.ok { border-left: 3px solid #22c55e; }
+    .rev-row.no { border-left: 3px solid #ef4444; }
+    .rev-n { font-weight: 800; color: var(--muted); min-width: 18px; }
+    .rev-q { flex: 1; color: var(--text); }
+    .rev-a { color: var(--muted); }
+
+    /* ---------- Story & Sketches ---------- */
+    .story-card {
+      background: #fff; padding: 28px; border-radius: 16px;
+      border: 1px solid var(--border); box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      line-height: 1.7; font-size: .98rem;
+    }
+    .story-card h2 { margin-bottom: 12px; font-size: 1.35rem; }
+    .story-card h3 { margin: 18px 0 8px; font-size: 1.05rem; }
+    .story-card ol { padding-left: 20px; }
+    .story-card li { margin-bottom: 8px; }
+    .sketches {
+      margin-top: 20px; background: #fff; padding: 28px; border-radius: 16px;
+      border: 1px solid var(--border); box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    }
+    .sketches h2 { font-size: 1.3rem; margin-bottom: 6px; }
+    .bw-tag {
+      font-size: .68rem; vertical-align: middle; background: #0f172a; color: #fff;
+      border-radius: 999px; padding: 3px 10px; letter-spacing: .5px; text-transform: uppercase;
+    }
+    .sketch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 18px; }
+    .sketch-card {
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      background: #fafaf9; transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .sketch-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,.12); }
+    .sketch-card img {
+      width: 100%; height: 210px; object-fit: cover; display: block;
+      filter: grayscale(1) contrast(1.06); transition: transform .6s cubic-bezier(.2,.7,.2,1);
+    }
+    .sketch-card:hover img { transform: scale(1.05); }
+    .sketch-card figcaption { padding: 14px 16px; }
+    .sketch-card h4 { margin-bottom: 6px; font-size: .98rem; }
+    .sketch-card ol { padding-left: 18px; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 560px) {
+      body { padding: 14px; }
+      .scene { height: 480px; }
+      .front-img { height: 130px; }
+      header h1 { font-size: 1.45rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-watermark="Abdelaziz Osama" data-maker="Abdelaziz Osama Abdelaziz" data-school="STEM Obour" data-grade="10/1">
+  <div class="container">
+    <header>
+      <div class="school-brand">
+        <img src="stem-logo.png" alt="STEM Obour logo" />
+        <div class="school-brand-text">
+          <strong>STEM OBOUR</strong>
+          <span>Grade 10/1</span>
+        </div>
+      </div>
+      <h1>Geology Practical Study Guide</h1>
+      <p>Flashcards · school sample photos · quiz &amp; memory story — all 14 specimens</p>
+      <div class="header-bar"></div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('cards', this)">Flashcards</button>
+      <button class="tab-btn" onclick="switchTab('lab', this)">Sample Gallery</button>
+      <button class="tab-btn" onclick="switchTab('quiz', this)">Quiz</button>
+      <button class="tab-btn" onclick="switchTab('story', this)">Story &amp; Sketches</button>
+    </div>
+
+    <!-- ============ FLASHCARDS ============ -->
+    <div id="cards-view" class="view">
+      <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('all', this)">All (14)</button>
+        <button class="filter-btn" onclick="setFilter('sedimentary', this)">Sedimentary (5)</button>
+        <button class="filter-btn" onclick="setFilter('igneous', this)">Igneous (6)</button>
+        <button class="filter-btn" onclick="setFilter('mineral', this)">Minerals (3)</button>
+      </div>
+
+      <div class="progress" id="progress">Card 1 of 14</div>
+
+      <div class="scene" onclick="flipCard()">
+        <div class="card" id="card">
+          <div class="face front">
+            <img class="front-img" id="front-img" src="" alt="" onerror="this.classList.add('img-fail')" loading="lazy" />
+            <span class="badge" id="front-badge"></span>
+            <div class="front-title" id="front-title"></div>
+            <div class="front-sub">Click card to flip &amp; see details</div>
+          </div>
+          <div class="face back">
+            <span class="badge" id="back-badge"></span>
+            <h3 id="back-title" style="margin-bottom: 6px;"></h3>
+            <ul class="details-list" id="back-details"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="hint-wrap" id="hint-wrap"><div class="hint-inner"><div class="hint-box" id="hint-box"></div></div></div>
+
+      <div class="controls">
+        <button class="btn secondary" id="prev-btn" onclick="prevCard()">← Prev</button>
+        <button class="btn secondary" id="hint-btn" onclick="toggleHint()">Show Hint</button>
+        <button class="btn secondary" onclick="shuffleDeck()">Shuffle</button>
+        <button class="btn" id="next-btn" onclick="nextCard()">Next →</button>
+      </div>
+
+      <p class="keyboard-help">Keyboard: <kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>Space</kbd> flip · <kbd>H</kbd> hint</p>
+    </div>
+
+    <!-- ============ SAMPLE GALLERY (SCHOOL PHOTOS) ============ -->
+    <div id="lab-view" class="view hidden">
+      <div id="gallery-pills" class="gallery-pills"></div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+      <p class="gallery-note">Real samples from STEM Obour · Photos &amp; design © Abdelaziz Osama — click any sample for details</p>
+    </div>
+
+    <!-- Lightbox for gallery -->
+    <div id="lightbox" class="lightbox hidden" onclick="if(event.target===this)closeLightbox()">
+      <div class="lightbox-inner">
+        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+        <img id="lb-img" src="" alt="" />
+        <div class="lightbox-head"><span class="badge" id="lb-badge"></span><h2 id="lb-name"></h2></div>
+        <ul class="details-list" id="lb-details"></ul>
+      </div>
+    </div>
+
+    <!-- ============ QUIZ ============ -->
+    <div id="quiz-view" class="view hidden">
+      <div id="quiz-start" class="quiz-panel">
+        <h2>Test your knowledge 📝</h2>
+        <p>10 random questions per round — identify specimens from clues, hints and photos, and recall their properties.</p>
+        <div class="quiz-modes">
+          <button class="btn" onclick="startQuiz('all')">Start · All 14</button>
+          <button class="btn secondary" onclick="startQuiz('sedimentary')">Sedimentary</button>
+          <button class="btn secondary" onclick="startQuiz('igneous')">Igneous</button>
+          <button class="btn secondary" onclick="startQuiz('mineral')">Minerals</button>
+        </div>
+        <p class="best-line" id="best-line"></p>
+      </div>
+
+      <div id="quiz-play" class="hidden">
+        <div class="q-top">
+          <span id="q-count"></span>
+          <div class="q-bar"><div id="q-progress-fill"></div></div>
+        </div>
+        <div id="q-card" class="q-card">
+          <span class="badge" id="q-chip"></span>
+          <img id="q-img" class="q-img hidden" src="" alt="specimen photo" onerror="this.classList.add('hidden')" loading="lazy" />
+          <h3 id="q-text"></h3>
+          <p id="q-clue" class="q-clue"></p>
+          <div id="q-options"></div>
+          <div id="q-fact" class="q-fact hidden"></div>
+          <button class="btn hidden" id="q-next" onclick="nextQ()">Next →</button>
+        </div>
+      </div>
+
+      <div id="quiz-end" class="hidden quiz-panel">
+        <h2 id="end-score"></h2>
+        <p id="end-msg"></p>
+        <p class="best-line" id="end-best"></p>
+        <div id="end-review"></div>
+        <div class="controls">
+          <button class="btn" onclick="restartQuiz()">↻ Restart quiz</button>
+          <button class="btn secondary" onclick="showQuizStart()">Change mode</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STORY & SKETCHES ============ -->
+    <div id="story-view" class="view hidden">
+      <div class="story-card">
+        <h2>The Memory Story: "The Volcano Beach Trip"</h2>
+        <h3 style="color: var(--sedimentary);">Part 1: The Sedimentary Beach</h3>
+        <ol>
+          <li>First, you step on gritty, layered, reddish-tan <strong>Sandstone</strong> (sand cemented together).</li>
+          <li>Near the water, you find two pale rocks and drop dilute acid on them: fossil-filled <strong>Phosphorous Limestone</strong> <em>fizzes weakly</em>, while smooth, pale gray <strong>Chemical Limestone</strong> <em>fizzes vigorously</em>!</li>
+          <li>You pick up a shiny pink-white cube of <strong>Halite</strong> and lick it — <em>salty!</em></li>
+          <li>Beside a campfire, you spot a light, brittle, black rock made from ancient plants — <strong>Coal</strong> — which leaves a <em>black streak</em> on your hand.</li>
+        </ol>
+        <h3 style="color: var(--igneous);">Part 2: The Igneous Volcano Erupts</h3>
+        <ol start="5">
+          <li>A frothy, light rock splashes into the sea and <em>floats</em> — that's <strong>Pumice</strong>.</li>
+          <li>A blob of lava freezes <em>instantly</em> into sharp volcanic glass — <strong>Obsidian</strong>.</li>
+          <li>Thick, dark lava cools fast on the ground into heavy, black, crystal-less <strong>Basalt</strong>, while pale reddish-tan lava cools fast into <strong>Rhyolite</strong>.</li>
+          <li>Deep <em>inside</em> the volcano, magma cools slowly to form speckled pink-white-black <strong>Granite</strong>. Where extra <em>fluids</em> were trapped, the crystals grew giant (&gt;1 cm) to form <strong>Pegmatite</strong>.</li>
+        </ol>
+        <h3 style="color: var(--mineral);">Part 3: The Treasure Chest of 3 Minerals</h3>
+        <ol start="9">
+          <li>First is soapy, greenish-white <strong>Talc</strong> (Hardness <strong>1</strong>), easily scratched by your fingernail.</li>
+          <li>Second is tilted, rhombic <strong>Calcite</strong> (Hardness <strong>3</strong>), which <em>fizzes in acid</em> and gets scratched by a copper coin.</li>
+          <li>Last is clear, glassy <strong>Quartz</strong> (Hardness <strong>7</strong>), the king of hardness that breaks with conchoidal curves and <em>scratches steel and glass</em>.</li>
+        </ol>
+      </div>
+
+      <div class="sketches">
+        <h2>How were they built? <span class="bw-tag">B&amp;W sketches</span></h2>
+        <p style="color: var(--muted); font-size: .9rem;">Three hand-drawn style sketches — one for each family of specimens.</p>
+        <div class="sketch-grid">
+          <figure class="sketch-card">
+            <img src="sketches/sedimentary-formation.png" alt="Sketch of sedimentary rock formation" loading="lazy" />
+            <figcaption>
+              <h4>Sedimentary rocks</h4>
+              <ol>
+                <li>Weathering breaks rock into sediment</li>
+                <li>Erosion carries sand &amp; shell fragments</li>
+                <li>Deposition lays them in flat layers</li>
+                <li>Compaction + cementation harden the layers</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <figure class="sketch-card">
+            <img src="sketches/igneous-formation.png" alt="Sketch of igneous rock formation" loading="lazy" />
+            <figcaption>
+              <h4>Igneous rocks</h4>
+              <ol>
+                <li>Magma melts and rises underground</li>
+                <li>Fast cooling as lava → fine grains (basalt, rhyolite)</li>
+                <li>Instant cooling → volcanic glass (obsidian)</li>
+                <li>Slow cooling underground → big crystals (granite, pegmatite)</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <figure class="sketch-card">
+            <img src="sketches/mineral-formation.png" alt="Sketch of mineral crystal formation" loading="lazy" />
+            <figcaption>
+              <h4>Minerals</h4>
+              <ol>
+                <li>Atoms dissolve in hot fluids or melt</li>
+                <li>The melt cools or the water evaporates</li>
+                <li>Atoms lock into crystal lattices</li>
+                <li>Lattice type sets hardness &amp; cleavage</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Abdelaziz Osama · STEM Obour · Grade 10/1 — watermark applied globally via body::after -->
+  <script>
+    /* WATERMARK: Abdelaziz Osama | Maker & Publisher: Abdelaziz Osama Abdelaziz | STEM Obour · 10/1 */
+    const WATERMARK = "Abdelaziz Osama";
+    document.body.dataset.watermark = WATERMARK;
+    /* ==================== DATA ==================== */
+    const CAT_COLORS = { sedimentary: "#2e7d32", igneous: "#1565c0", mineral: "#6a1b9a" };
+
+    const specimens = [
+      { category: "sedimentary", name: "Phosphorous Limestone", img: "photos/phosphorous-limestone.jpg",
+        hint: "Contains marine fossil remains and fizzes weakly in acid.",
+        details: { Color: "Greyish-tan", Texture: "Porous, fossiliferous", Cleavage: "None (irregular fracture)", Origin: "Biochemical / marine fossil remains", Luster: "Non-metallic, earthy", Test: "Fizzes weakly with dilute HCl" } },
+      { category: "sedimentary", name: "Coal", img: "photos/coal.jpg",
+        hint: "Lightweight, dark rock formed from compacted plants.",
+        details: { Color: "Dark black", Texture: "Brittle, rough, layered", Cleavage: "Irregular fracture", Origin: "Plant compaction (peat to bituminous)", Luster: "Non-metallic, dull/matte", Test: "Low density, lightweight, black streak" } },
+      { category: "sedimentary", name: "Halite", img: "photos/halite.jpg",
+        hint: "Rock salt with perfect cubic cleavage.",
+        details: { Color: "Coarse-pink / white", Streak: "White", Cleavage: "Cubic", Hardness: "2–2.5 (scratched by fingernail)", Luster: "Non-metallic, glassy", Test: "Salty taste" } },
+      { category: "sedimentary", name: "Chemical Limestone", img: "photos/chemical-limestone.jpg",
+        hint: "Reacts much more strongly with acid than phosphorous limestone.",
+        details: { Color: "Pale light gray", Texture: "Fine-grained, microcrystalline", Cleavage: "Irregular fracture", Origin: "Chemical precipitation of calcite", Luster: "Non-metallic, dull/earthy", Test: "Fizzes vigorously with dilute HCl" } },
+      { category: "sedimentary", name: "Sandstone", img: "photos/sandstone.jpg",
+        hint: "Think of gritty, cemented beach sand with visible layers.",
+        details: { Color: "Reddish-tan / brown", Texture: "Grainy, clastic (0.05–2 mm)", Cleavage: "None (layered bedding planes)", Origin: "Sand deposition and cementation", Luster: "Non-metallic, earthy", Test: "Gritty texture, visible layered bedding" } },
+      { category: "igneous", name: "Pumice", img: "photos/pumice.jpg",
+        hint: "The only rock in the guide that floats on water.",
+        details: { Color: "Light grayish-white", Texture: "Vesicular, highly porous, frothy", Cleavage: "None (irregular)", Origin: "Extrusive volcanic (rapid cooling)", Luster: "Dull, non-metallic", Test: "Extremely lightweight, floats on water" } },
+      { category: "igneous", name: "Obsidian", img: "photos/obsidian.jpg",
+        hint: "Cooled instantly into natural volcanic glass.",
+        details: { Color: "Light gray", Texture: "Glassy, non-crystalline", Fracture: "Conchoidal fracture (sharp edges)", Origin: "Extrusive volcanic (instant cooling)", Luster: "Glassy (vitreous)", Test: "Natural volcanic glass, conchoidal edges" } },
+      { category: "igneous", name: "Basalt", img: "photos/basalt.jpg",
+        hint: "Dark, heavy, dense volcanic rock with no visible crystals.",
+        details: { Color: "Dark charcoal-black", Texture: "Fine-grained (aphanitic)", Cleavage: "Irregular fracture", Origin: "Extrusive volcanic (fast cooling)", Luster: "Dull to sub-glassy", Test: "Dense, heavy, no visible crystals" } },
+      { category: "igneous", name: "Granite", img: "photos/granite.jpg",
+        hint: "Slow-cooled intrusive rock with speckled interlocking crystals.",
+        details: { Color: "Speckled pink, white, and black", Texture: "Coarse-grained (phaneritic)", Cleavage: "Irregular interlocking crystal fracture", Origin: "Intrusive plutonic (slow cooling)", Luster: "Crystalline, vitreous", Test: "Visible interlocking quartz, feldspar, mica" } },
+      { category: "igneous", name: "Pegmatite", img: "photos/pegmatite.jpg",
+        hint: "Like granite, but with giant (>1 cm) crystals.",
+        details: { Color: "Coarse pink, white, and black", Texture: "Extremely coarse (>1 cm giant crystals)", Cleavage: "Large crystalline cleavage planes", Origin: "Intrusive plutonic (slow cooling with fluids)", Luster: "Crystalline, vitreous", Test: "Very large visible mineral crystals" } },
+      { category: "igneous", name: "Rhyolite", img: "photos/rhyolite.jpg",
+        hint: "The fine-grained, fast-cooled equivalent of granite.",
+        details: { Color: "Pale reddish-tan", Texture: "Fine-grained (aphanitic)", Cleavage: "Irregular fracture", Origin: "Extrusive volcanic (fast cooling)", Luster: "Dull, non-metallic", Test: "Fine-grained equivalent of granite" } },
+      { category: "mineral", name: "Talc", img: "photos/talc.jpg",
+        hint: "Softest mineral (Hardness 1); feels soapy.",
+        details: { Color: "Pale greenish-white", Streak: "White", Cleavage: "Perfect basal cleavage (1 direction)", Hardness: "1 (scratched by fingernail)", Luster: "Pearly, waxy", Test: "Soapy, greasy feel to touch" } },
+      { category: "mineral", name: "Calcite", img: "photos/calcite.jpg",
+        hint: "Tilted rhombic cleavage and fizzes with acid.",
+        details: { Color: "White / pale gray", Streak: "White", Cleavage: "Rhombic (rhombohedral)", Hardness: "3 (scratched by copper coin)", Luster: "Non-metallic, glassy", Test: "Fizzes with dilute HCl" } },
+      { category: "mineral", name: "Quartz", img: "photos/quartz.jpg",
+        hint: "Hardest mineral in the guide (Hardness 7).",
+        details: { Color: "Translucent white / colorless", Streak: "White", Fracture: "Conchoidal (no cleavage)", Hardness: "7 (scratches glass and steel)", Luster: "Non-metallic, glassy", Test: "Hardest sample, resists steel scratch" } }
+    ];
+
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+
+    function catLabel(c) { return c === "mineral" ? "Mineral" : c === "sedimentary" ? "Sedimentary" : "Igneous"; }
+    function catName(s) { return s.category === "mineral" ? "Mineral" : catLabel(s.category) + " Rock"; }
+    function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function sample(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+    /* ==================== FLASHCARDS ==================== */
+    let deck = [...specimens];
+    let index = 0;
+
+    function renderCard() {
+      const item = deck[index];
+      const card = document.getElementById("card");
+      card.classList.remove("is-flipped");
+
+      const hw = document.getElementById("hint-wrap");
+      hw.classList.remove("open");
+      document.getElementById("hint-box").textContent = "Hint: " + item.hint;
+      document.getElementById("hint-btn").textContent = "Show Hint";
+
+      const img = document.getElementById("front-img");
+      img.src = item.img;
+      img.alt = item.name;
+      img.classList.remove("img-fail");
+
+      const label = catName(item);
+      const fb = document.getElementById("front-badge");
+      const bb = document.getElementById("back-badge");
+      fb.textContent = bb.textContent = label;
+      fb.className = bb.className = "badge " + item.category;
+
+      document.getElementById("front-title").textContent = item.name;
+      document.getElementById("back-title").textContent = item.name;
+
+      const ul = document.getElementById("back-details");
+      ul.innerHTML = Object.entries(item.details)
+        .map(([k, v], i) => `<li style="--i:${i}"><strong>${k}:</strong> ${v}</li>`)
+        .join("");
+
+      document.getElementById("progress").textContent = `Card ${index + 1} of ${deck.length}`;
+      document.getElementById("prev-btn").disabled = index === 0;
+      document.getElementById("next-btn").disabled = index === deck.length - 1;
+
+      card.classList.remove("deal");
+      void card.offsetWidth;
+      card.classList.add("deal");
+    }
+
+    function flipCard() { document.getElementById("card").classList.toggle("is-flipped"); }
+    function nextCard() { if (index < deck.length - 1) { index++; renderCard(); } }
+    function prevCard() { if (index > 0) { index--; renderCard(); } }
+    function toggleHint() {
+      const wrap = document.getElementById("hint-wrap");
+      const btn = document.getElementById("hint-btn");
+      const show = !wrap.classList.contains("open");
+      wrap.classList.toggle("open", show);
+      btn.textContent = show ? "Hide Hint" : "Show Hint";
+    }
+    function shuffleDeck() { shuffle(deck); index = 0; renderCard(); }
+    function setFilter(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      deck = cat === "all" ? [...specimens] : specimens.filter(s => s.category === cat);
+      index = 0;
+      renderCard();
+    }
+
+    /* ==================== SAMPLE GALLERY ==================== */
+    let galleryCat = "all";
+    function buildGalleryPills() {
+      const wrap = document.getElementById("gallery-pills");
+      const cats = [["all", "All (14)"], ["sedimentary", "Sedimentary (5)"], ["igneous", "Igneous (6)"], ["mineral", "Minerals (3)"]];
+      wrap.innerHTML = cats.map(([c, label]) =>
+        `<button class="filter-btn ${c === "all" ? "active" : ""}" onclick="setGalleryCat('${c}', this)">${label}</button>`
+      ).join("");
+    }
+    function setGalleryCat(cat, btn) {
+      galleryCat = cat;
+      document.querySelectorAll("#gallery-pills .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderGallery();
+    }
+    function renderGallery() {
+      const grid = document.getElementById("gallery-grid");
+      const list = galleryCat === "all" ? specimens : specimens.filter(s => s.category === galleryCat);
+      grid.innerHTML = list.map(s => `
+        <button class="sample-tile" onclick="openLightbox('${s.name.replace(/'/g, "\\'")}')">
+          <img src="${s.img}" alt="${s.name} school sample" loading="lazy" />
+          <div class="sample-tile-body">
+            <span class="badge ${s.category}">${catName(s)}</span>
+            <h3>${s.name}</h3>
+            <p>${s.details.Test || s.details.Origin || ""}</p>
+          </div>
+        </button>`).join("");
+    }
+    function openLightbox(name) {
+      const s = specimens.find(x => x.name === name);
+      if (!s) return;
+      document.getElementById("lb-img").src = s.img;
+      document.getElementById("lb-img").alt = s.name + " — STEM Obour school sample";
+      const badge = document.getElementById("lb-badge");
+      badge.textContent = catName(s);
+      badge.className = "badge " + s.category;
+      document.getElementById("lb-name").textContent = s.name;
+      document.getElementById("lb-details").innerHTML = Object.entries(s.details)
+        .map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join("");
+      document.getElementById("lightbox").classList.remove("hidden");
+    }
+    function closeLightbox() { document.getElementById("lightbox").classList.add("hidden"); }
+    buildGalleryPills();
+    renderGallery();
+
+    /* ==================== QUIZ ==================== */
+    const QUIZ_LEN = 10;
+    let quiz = { qs: [], i: 0, score: 0, answered: false, picks: [], cat: "all" };
+
+    function nameOpts(s, pool) {
+      const others = shuffle(pool.filter(o => o.name !== s.name)).slice(0, 3).map(o => o.name);
+      let guard = 0;
+      while (others.length < 3 && guard < 50) {
+        guard++;
+        const cand = sample(specimens).name;
+        if (cand !== s.name && !others.includes(cand)) others.push(cand);
+      }
+      return shuffle([s.name, ...others]);
+    }
+
+    function buildQuiz(cat) {
+      const pool = cat === "all" ? [...specimens] : specimens.filter(s => s.category === cat);
+      const qs = [], used = new Set();
+      const types = ["detail", "hint", "property", "photo"];
+      let guard = 0;
+      while (qs.length < QUIZ_LEN && guard < 500) {
+        guard++;
+        const t = types[qs.length % types.length];
+        const s = sample(pool);
+        if (t === "detail") {
+          const k = sample(Object.keys(s.details));
+          const key = s.name + "|" + k;
+          if (used.has(key)) continue;
+          used.add(key);
+          qs.push({ type: t, cat: s.category, q: "Which specimen matches this description?", clue: `${k}: ${s.details[k]}`, answer: s.name, opts: nameOpts(s, pool), fact: `${s.name} — ${k}: ${s.details[k]}` });
+        } else if (t === "hint") {
+          const key = "hint|" + s.name;
+          if (used.has(key)) continue;
+          used.add(key);
+          qs.push({ type: t, cat: s.category, q: "Which specimen does this hint describe?", clue: `“${s.hint}”`, answer: s.name, opts: nameOpts(s, pool), fact: `${s.name}: ${s.hint}` });
+        } else if (t === "property") {
+          const k = sample(Object.keys(s.details));
+          const correct = `${k}: ${s.details[k]}`;
+          const pool2 = [];
+          specimens.forEach(o => {
+            if (o.name !== s.name) Object.entries(o.details).forEach(([ok, ov]) => {
+              const v = `${ok}: ${ov}`;
+              if (v !== correct) pool2.push(v);
+            });
+          });
+          const dist = shuffle([...new Set(pool2)]).slice(0, 3);
+          if (dist.length < 3) continue;
+          qs.push({ type: t, cat: s.category, q: `Which of these is true about ${s.name}?`, clue: "", answer: correct, opts: shuffle([correct, ...dist]), fact: `${s.name} — ${correct}` });
+        } else {
+          const key = "photo|" + s.name;
+          if (used.has(key)) continue;
+          used.add(key);
+          qs.push({ type: t, cat: s.category, q: "Which specimen is shown in this photo?", clue: "", img: s.img, answer: s.name, opts: nameOpts(s, pool), fact: `${s.name} (${catLabel(s.category)})` });
+        }
+      }
+      return shuffle(qs);
+    }
+
+    function startQuiz(cat) {
+      quiz = { qs: buildQuiz(cat), i: 0, score: 0, answered: false, picks: [], cat };
+      document.getElementById("quiz-start").classList.add("hidden");
+      document.getElementById("quiz-end").classList.add("hidden");
+      document.getElementById("quiz-play").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function restartQuiz() { startQuiz(quiz.cat || "all"); }
+
+    function showQuizStart() {
+      document.getElementById("quiz-play").classList.add("hidden");
+      document.getElementById("quiz-end").classList.add("hidden");
+      document.getElementById("quiz-start").classList.remove("hidden");
+      updateBestLine();
+    }
+
+    function updateBestLine() {
+      const parts = ["all", "sedimentary", "igneous", "mineral"].map(c => {
+        const v = store.get("geoBest|" + c);
+        return v ? `${c === "all" ? "All" : catLabel(c)}: ${v}%` : null;
+      }).filter(Boolean);
+      document.getElementById("best-line").textContent = parts.length ? "Your best scores — " + parts.join(" · ") : "No scores yet — take your first quiz!";
+    }
+
+    function renderQuestion() {
+      const q = quiz.qs[quiz.i];
+      quiz.answered = false;
+      document.getElementById("q-count").textContent = `Question ${quiz.i + 1} of ${QUIZ_LEN}`;
+      document.getElementById("q-progress-fill").style.width = (quiz.i / QUIZ_LEN * 100) + "%";
+      const chip = document.getElementById("q-chip");
+      chip.textContent = catLabel(q.cat);
+      chip.className = "badge " + q.cat;
+      document.getElementById("q-text").textContent = q.q;
+      const clue = document.getElementById("q-clue");
+      clue.textContent = q.clue;
+      clue.classList.toggle("hidden", !q.clue);
+      const img = document.getElementById("q-img");
+      if (q.img) { img.src = q.img; img.alt = q.q; img.classList.remove("hidden"); }
+      else img.classList.add("hidden");
+      const opts = document.getElementById("q-options");
+      opts.innerHTML = "";
+      q.opts.forEach((o, idx) => {
+        const b = document.createElement("button");
+        b.className = "opt";
+        b.textContent = o;
+        b.style.animationDelay = (idx * 70) + "ms";
+        b.addEventListener("click", () => answer(b, o));
+        opts.appendChild(b);
+      });
+      const fact = document.getElementById("q-fact");
+      fact.className = "q-fact hidden";
+      fact.textContent = "";
+      document.getElementById("q-next").classList.add("hidden");
+      const card = document.getElementById("q-card");
+      card.classList.remove("q-anim");
+      void card.offsetWidth;
+      card.classList.add("q-anim");
+    }
+
+    function answer(btn, val) {
+      if (quiz.answered) return;
+      quiz.answered = true;
+      const q = quiz.qs[quiz.i];
+      const correct = val === q.answer;
+      if (correct) quiz.score++;
+      quiz.picks.push({ q, pick: val, correct });
+      [...document.getElementById("q-options").children].forEach(b => {
+        b.disabled = true;
+        if (b.textContent === q.answer) b.classList.add("correct", "pop");
+        else if (b === btn) b.classList.add("wrong", "shake");
+      });
+      const fact = document.getElementById("q-fact");
+      fact.textContent = (correct ? "✓ Correct! " : "✗ Not quite. ") + q.fact;
+      fact.className = "q-fact " + (correct ? "good" : "bad");
+      document.getElementById("q-progress-fill").style.width = ((quiz.i + 1) / QUIZ_LEN * 100) + "%";
+      document.getElementById("q-next").classList.remove("hidden");
+    }
+
+    function nextQ() {
+      quiz.i++;
+      if (quiz.i >= quiz.qs.length) endQuiz();
+      else renderQuestion();
+    }
+
+    function endQuiz() {
+      document.getElementById("quiz-play").classList.add("hidden");
+      const end = document.getElementById("quiz-end");
+      end.classList.remove("hidden");
+      const pct = Math.round(quiz.score / quiz.qs.length * 100);
+      document.getElementById("end-score").textContent = `${quiz.score} / ${quiz.qs.length}`;
+      document.getElementById("end-msg").textContent =
+        pct === 100 ? "Perfect! You are exam-ready. 🏆" :
+        pct >= 80 ? "Excellent work — almost perfect!" :
+        pct >= 60 ? "Good job — review the misses below." :
+        "Keep practicing — run the flashcards and story again.";
+      const key = "geoBest|" + (quiz.cat || "all");
+      const prev = +(store.get(key) || 0);
+      if (pct > prev) store.set(key, pct);
+      document.getElementById("end-best").textContent = "Best in this mode: " + Math.max(pct, prev) + "%";
+      const rev = document.getElementById("end-review");
+      rev.innerHTML = "";
+      quiz.picks.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "rev-row " + (p.correct ? "ok" : "no");
+        const n = document.createElement("span"); n.className = "rev-n"; n.textContent = idx + 1;
+        const qq = document.createElement("span"); qq.className = "rev-q"; qq.textContent = p.q.q;
+        const aa = document.createElement("span"); aa.className = "rev-a";
+        aa.textContent = p.correct ? "✓ " + p.pick : "✗ " + p.pick + " → " + p.q.answer;
+        row.append(n, qq, aa);
+        rev.appendChild(row);
+      });
+    }
+
+    /* ==================== TABS & KEYS ==================== */
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("cards-view").classList.toggle("hidden", tab !== "cards");
+      document.getElementById("lab-view").classList.toggle("hidden", tab !== "lab");
+      document.getElementById("quiz-view").classList.toggle("hidden", tab !== "quiz");
+      document.getElementById("story-view").classList.toggle("hidden", tab !== "story");
+      if (tab === "quiz") updateBestLine();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const cardsVisible = !document.getElementById("cards-view").classList.contains("hidden");
+      if (!cardsVisible) return;
+      const onButton = e.target && e.target.tagName === "BUTTON";
+      if (e.key === "Escape") { closeLightbox(); return; }
+      if (e.key === "ArrowRight") { e.preventDefault(); nextCard(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); prevCard(); }
+      else if ((e.key === " " || e.key === "Enter") && !onButton) { e.preventDefault(); flipCard(); }
+      else if (e.key.toLowerCase() === "h") { toggleHint(); }
+    });
+
+    renderCard();
+  </script>
+
+  <footer class="credit">
+    <img src="stem-logo.png" alt="STEM Obour logo" />
+    <div>
+      <div class="credit-title">Made &amp; published by <strong>Abdelaziz Osama Abdelaziz</strong></div>
+      <div class="credit-meta">STEM Obour · Grade 10/1</div>
+    </div>
+  </footer>
+  <!-- End of document · Watermark: Abdelaziz Osama · STEM Obour · Grade 10/1 -->
+</body>
+</html>
